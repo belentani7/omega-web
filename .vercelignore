@@ -1,0 +1,14 @@
+node_modules
+dist
+tests
+tools
+src
+coverage
+playwright-report
+.github
+.vercel
+*.log
+.env
+.env.local
+.env.*.local
+package-lock.json

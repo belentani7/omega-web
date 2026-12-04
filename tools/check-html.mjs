@@ -17,7 +17,7 @@
  *   node tools/check-html.mjs --help
  */
 import { readdirSync, readFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, normalize, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -36,7 +36,12 @@ function* walk(directory) {
 
 /** Ids que el runtime de la experiencia Cosmos necesita encontrar en el DOM. */
 export function requiredRuntimeIds(root = ROOT) {
-  const files = ['app.js', 'ui.js', 'renderer.js', 'accessibility.js'].map(name => join(root, 'js', name));
+  // `URL.pathname` entrega `/C:/...` en Windows; se normaliza para que el
+  // validador funcione igual desde CLI y desde los tests.
+  let base = String(root);
+  if (/^[\\/][A-Za-z]:/.test(base)) base = base.slice(1);
+  base = normalize(base);
+  const files = ['app.js', 'ui.js', 'renderer.js', 'accessibility.js'].map(name => join(base, 'js', name));
   const ids = new Set();
   for (const file of files) {
     const source = readFileSync(file, 'utf8');
