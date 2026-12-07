@@ -1,29 +1,30 @@
-title = "Belentani Ecosystem Gitleaks Configuration"
+# .gitleaks.toml — Padrão de Segurança NOIACORE / PVC-U (Ecossistema BELENTANI)
+# Idioma: Português > Español > English
+
+title = "BELENTANI NOIACORE PVC-U Security Gate"
+
+[extend]
 useDefault = true
 
 [[rules]]
-id = "belentani-api-key"
-description = "Detecta API keys y tokens del ecosistema Belentani"
-regex = '''(?i)(api[_-]?key|secret|token|password|credential|apikey|access[_-]?token).*=.*['"][^'"]+['"]'''
-keywords = ["api", "key", "secret", "token", "password", "credential"]
+id = "deepseek-api-key"
+description = "Chave de API DeepSeek / Clave de API DeepSeek (sk- + 32 hex)"
+regex = '''\bsk-[a-f0-9]{32}\b'''
+keywords = ["sk-"]
 
-[[rules.allowlists]]
-description = "Permitir ejemplos y placeholders"
-condition = "OR"
-stopwords = ["example", "test", "placeholder", "your-key-here", "sk-test", "pk_test"]
+[[rules]]
+id = "vercel-token"
+description = "Token de autenticação Vercel / Token de Vercel"
+regex = '''\bvercel_[a-zA-Z0-9]{20,}\b'''
+keywords = ["vercel_"]
 
 [[allowlists]]
-description = "Global allowlist para archivos de configuración y tests"
-condition = "OR"
-paths = [
-  '''.gitleaks\.toml''',
-  '''(.*?)(jpg|gif|doc)$''',
-  '''node_modules/''',
-  '''dist/''',
-  '''tests/''']
-regexTarget = "match"
+description = "Identificadores públicos de localStorage da aplicação (não são credenciais)"
+regexTarget = "secret"
 regexes = [
-  '''(9[0-9]{2}|666)-\d{2}-\d{4}''',
-  '''219-09-9999''',
-  '''078-05-1120''']
-stopwords = ["client", "endpoint"]
+  '''^belentani-gems-v1$''',
+  '''^belentani\.omega\.v2$''',
+  '''^belentani-judas-ritual-v1$''',
+  '''^belentani-cv-studio:cv:v[0-9]+$''',
+  '''^manosabiertas\.ruta\.v1$'''
+]
