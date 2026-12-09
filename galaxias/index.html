@@ -28,7 +28,9 @@
   .legend li { display: flex; align-items: center; gap: 7px; margin: 0; max-width: none; }
   .legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--dot); display: inline-block; }
   @media (min-width: 720px) { .matrix { grid-template-columns: 1fr 1fr; } }
-</style>
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}</style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
