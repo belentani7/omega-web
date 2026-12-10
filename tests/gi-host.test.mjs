@@ -1,16 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { requiredRuntimeIds, auditDocument } from '../tools/check-html.mjs';
 
 const root = new URL('../', import.meta.url);
+const rootPath = fileURLToPath(root);
 const host = readFileSync(new URL('index.html', root), 'utf8');
 
 test('The Cosmos host declares every id the runtime queries', () => {
   const present = new Set([...host.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]));
-  const missing = requiredRuntimeIds(new URL('../', import.meta.url).pathname).filter(id => !present.has(id));
+  const missing = requiredRuntimeIds(rootPath).filter(id => !present.has(id));
   assert.deepEqual(missing, []);
-  assert.ok(requiredRuntimeIds(new URL('../', import.meta.url).pathname).length >= 55);
+  assert.ok(requiredRuntimeIds(rootPath).length >= 55);
 });
 
 test('The host wires the module entry point and the visual system', () => {
@@ -22,7 +24,7 @@ test('The host wires the module entry point and the visual system', () => {
 
 test('Nodes mutated through firstChild start with a real text node', () => {
   for (const id of ['next-world', 'explore-world', 'classic-link', 'galaxy-drawer-title']) {
-    const element = host.match(new RegExp(`<[a-z][a-z0-9]* id="${id}"[^>]*>([\\s\\S]*?)</`));
+    const element = host.match(new RegExp(`<[a-z][a-z0-9]*[^>]*\\sid="${id}"[^>]*>([\\s\\S]*?)</`));
     assert.ok(element, id + ' is missing from the host');
     const inner = element[1];
     assert.ok(!/^\s*</.test(inner), id + ' must begin with text, not with a child element');
