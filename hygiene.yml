@@ -1,4 +1,4 @@
-﻿# hygiene.yml — Estándar de higiene de repositorio (NOIACORE / PVC-U)
+# hygiene.yml — Estándar de higiene de repositorio (NOIACORE / PVC-U)
 # Copiar a la raíz de cada repositorio como hygiene.yml
 
 version: 1
