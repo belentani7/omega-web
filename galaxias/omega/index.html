@@ -23,7 +23,11 @@
     window.location.replace(target.toString());
   })();
 </script>
-</head>
+<style>
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style></head>
 <body>
 <div class="noscript" style="position:static;display:grid;place-items:center;min-height:100dvh;padding:40px;text-align:center;background:#020103">
   <div>
