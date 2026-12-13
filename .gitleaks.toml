@@ -1,4 +1,9 @@
+# .gitleaks.toml — Padrão de Segurança NOIACORE / PVC-U (Ecossistema BELENTANI)
+# Idioma: Português > Español > English
+
 title = "Belentani Ecosystem Gitleaks Configuration"
+
+[extend]
 useDefault = true
 
 [[rules]]
@@ -7,23 +12,6 @@ description = "Detecta API keys y tokens del ecosistema Belentani"
 regex = '''(?i)\b(api[_-]?key|apikey|access[_-]?token|secret|token|password|credential)s?\s*[:=]\s*['"][A-Za-z0-9_\-\.]{8,}['"]'''
 keywords = ["api", "key", "secret", "token", "password", "credential"]
 
-[[rules.allowlists]]
-description = "Permitir ejemplos y placeholders"
-condition = "OR"
-stopwords = ["example", "test", "placeholder", "your-key-here", "sk-test", "pk_test"]
-
-[[allowlists]]
-description = "Global allowlist para archivos de configuración y tests"
-condition = "OR"
-paths = [
-  '''.gitleaks\.toml''',
-  '''(.*?)(jpg|gif|doc)$''',
-  '''node_modules/''',
-  '''dist/''',
-  '''tests/''',
-  '''static/draco/.*''']
-regexTarget = "match"
-regexes = [
 [[allowlists]]
 description = "Identificadores públicos de localStorage da aplicação (não são credenciais)"
 regexTarget = "secret"
