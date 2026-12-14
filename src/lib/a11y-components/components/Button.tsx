@@ -1,6 +1,6 @@
 
 'use client';
-import React, { Fragment, forwardRef, type ButtonHTMLAttributes, type ReactElement, type ReactNode, isValidElement, cloneElement } from 'react';
+import { forwardRef, type ButtonHTMLAttributes, type ReactElement, type ReactNode, isValidElement, cloneElement } from 'react';
 import { cn } from '@/lib/utils';
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
@@ -31,31 +31,26 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const isDisabled = disabled || loading;
     
     if (asChild) {
-      // asChild pattern: render child with merged props
-      // Using a simplified approach - only support single child element
-      const child = React.Children.only(children);
-      if (!isValidElement(child)) {
-        return <Fragment>{children}</Fragment>;
-      }
-      
-      // Merge props properly - only pass props that are valid for the child
-      const childProps = (child.props || {}) as Record<string, unknown>;
-      const mergedProps = {
-        ...childProps,
-        ...props,
-        disabled: isDisabled,
-        'aria-busy': loading,
-        'aria-disabled': isDisabled,
-        className: cn(
-          BASE,
-          VARIANTS[variant ?? 'primary'],
-          SIZES[size ?? 'md'],
-          className,
-          (childProps.className as string | undefined)
-        ),
-      };
-      
-      return cloneElement(child as ReactElement, mergedProps);
+      return (
+        <slot>
+          {React.Children.map(children, child => 
+            isValidElement(child) ? cloneElement(child as ReactElement, {
+              ...props,
+              ref,
+              disabled: isDisabled,
+              className: cn(
+                BASE,
+                VARIANTS[variant ?? 'primary'],
+                SIZES[size ?? 'md'],
+                className,
+                child.props?.className
+              ),
+              'aria-busy': loading,
+              'aria-disabled': isDisabled
+            }) : child
+          )}
+        </slot>
+      );
     }
 
     return (

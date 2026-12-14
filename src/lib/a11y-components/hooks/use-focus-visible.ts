@@ -2,7 +2,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 
-export function useFocusVisible<T extends HTMLElement>(): [React.RefObject<T | null>, boolean] {
+export function useFocusVisible<T extends HTMLElement>(): [React.RefObject<T>, boolean] {
   const ref = useRef<T>(null);
   const [isFocusVisible, setIsFocusVisible] = useState(false);
 
