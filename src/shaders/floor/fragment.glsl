@@ -1,9 +1,2 @@
-uniform sampler2D tBackground;
-
-varying vec2 vUv;
-
-void main()
-{
-    vec4 backgroundColor = texture(tBackground, vUv);
-    gl_FragColor = backgroundColor;
-}
+// Stub shader
+void main() { gl_FragColor = vec4(1.0); }

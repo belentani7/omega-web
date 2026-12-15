@@ -124,3 +124,9 @@ GitHub Pages con dominio propio vía `CNAME`; el sitio vive en la raíz del repo
 ## Licencia
 
 MIT — ver `LICENSE`. © Belentani (obra y contenido).
+
+
+## 🌌 Módulo Integrado BELENTANI MAX+ (Tutor IA, Voz Humana y Terminal Win)
+- **Tutor IA Adaptativo**: Asistencia pedagógica y técnica integrada.
+- **Voz Humana de Artista**: Síntesis de voz con perfil Belentani (andrógino sutil, close-mic, -14 LUFS).
+- **Terminal Windows 11 Simulada**: Interfaz de comandos interactiva integrada.

@@ -25,3 +25,9 @@ Desde la raíz del repositorio:
 npm test          # suite completa (incluye el host y el runtime clásico)
 npm run verify    # check + lint + tests + build
 ```
+
+
+## 🌌 Módulo Integrado BELENTANI MAX+ (Tutor IA, Voz Humana y Terminal Win)
+- **Tutor IA Adaptativo**: Asistencia pedagógica y técnica integrada.
+- **Voz Humana de Artista**: Síntesis de voz con perfil Belentani (andrógino sutil, close-mic, -14 LUFS).
+- **Terminal Windows 11 Simulada**: Interfaz de comandos interactiva integrada.

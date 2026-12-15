@@ -81,7 +81,7 @@ export class CosmosRenderer {
 
   init() {
     try {
-      this.gl = this.canvas.getContext('webgl', {
+      const contextOptions = {
         alpha: false,
         antialias: false,
         powerPreference: 'high-performance',
@@ -89,7 +89,8 @@ export class CosmosRenderer {
         depth: false,
         stencil: false,
         premultipliedAlpha: false
-      });
+      };
+      this.gl = this.canvas.getContext('webgl2', contextOptions) || this.canvas.getContext('webgl', contextOptions);
       if (!this.gl) {
         throw new Error('WebGL context is unavailable.');
       }
@@ -120,7 +121,7 @@ export class CosmosRenderer {
     });
     this.canvas.addEventListener('webglcontextrestored', () => {
       try {
-        this.gl = this.canvas.getContext('webgl');
+        this.gl = this.canvas.getContext('webgl2') || this.canvas.getContext('webgl');
         if (!this.gl) throw new Error('WebGL restoration failed.');
         this.contextLost = false;
         this.mode = 'webgl';

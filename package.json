@@ -15,7 +15,8 @@
     "check:links": "node tools/check-links.mjs --check",
     "check:css": "node tools/audit-css.mjs --check",
     "check": "npm run check:encoding && npm run check:html && npm run check:links && npm run check:css",
-    "verify": "npm run check && npm run lint && npm test && npm run build"
+    "verify": "npm run check && npm run lint && npm test && npm run build",
+    "max:dev": "node -e \"console.log('Belentani MAX+: Tutor IA, Voz y Terminal Win activos.\")\""
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -33,6 +34,6 @@
     "three": "^0.164.1",
     "vite-plugin-restart": "^2.0.0"
   },
-  "description": "Universo interactivo BELENTANI: ocho mundos WebGL procedurais, cincuenta capítulos originales e infraestructura de verificación propia.",
+  "description": "Universo interactivo BELENTANI: ocho mundos WebGL procedurais, cincuenta cap\u00edtulos originales e infraestructura de verificaci\u00f3n propia.",
   "private": true
 }

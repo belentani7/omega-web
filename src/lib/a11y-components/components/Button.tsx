@@ -1,6 +1,6 @@
 
 'use client';
-import { forwardRef, type ButtonHTMLAttributes, type ReactElement, type ReactNode, isValidElement, cloneElement } from 'react';
+import { forwardRef, type ButtonHTMLAttributes, Children, type ComponentPropsWithRef, type ReactNode, isValidElement, cloneElement } from 'react';
 import { cn } from '@/lib/utils';
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
@@ -33,8 +33,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     if (asChild) {
       return (
         <slot>
-          {React.Children.map(children, child => 
-            isValidElement(child) ? cloneElement(child as ReactElement, {
+          {Children.map(children, child =>
+            isValidElement<ComponentPropsWithRef<'button'>>(child) ? cloneElement(child, {
               ...props,
               ref,
               disabled: isDisabled,

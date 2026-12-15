@@ -1,0 +1,110 @@
+# NOIACORE Rules for Cursor — BELENTANI Forge Monorepo
+# Fuente de verdad: NOIACORE_STANDARDS.md + AGENTS.md + CLAUDE.md
+
+## REGLAS DE ORO (NO NEGOCIABLES)
+
+1. **CERO DEMOS** — Nunca generar "hello world", scaffolding vacío, placeholders, TODOs sin implementar. Cada archivo = lógica de producción completa.
+2. **VOLUMEN MÍNIMO 3K LOC** — Módulos principales deben tender a >3000 líneas de lógica real acumulada. Si un archivo < 200 líneas, fusionar con padre o expandir funcionalidad real (validación, logging, tests, manejo errores).
+3. **OFFLINE-FIRST / NO CDN** — Prohibido importar de `unpkg`, `jsdelivr`, `cdnjs`, `cdn.jsdelivr.net`, `fonts.googleapis.com`, `cdn.tailwindcss.com`. Todas deps en `package.json`/`requirements.txt`/`go.mod`/`Cargo.toml` y servidas localmente.
+4. **SEGURIDAD ABSOLUTA** — Ninguna clave, token, password, API key en código. Solo variables de entorno de usuario Windows: `[Environment]::SetEnvironmentVariable("NOMBRE", "valor", "User")`. Citar claves: nombre + últimos 4 chars máx.
+5. **HARDWARE TARGET: Intel UHD 620** — WebGL: SIEMPRE `InstancedMesh` + `ShaderMaterial`. Prohibido: `EffectComposer` pesado, sombras dinámicas >1000 objetos, `THREE.Points` con materiales individuales. Budget: 60 FPS @ 4000 instancias.
+6. **ARQUITECTURA LIMPIA** — Python: `routers` → `services` → `db/models`. Frontend: Componentes puros, estado aislado (Zustand/Jotai/Context), sin lógica en componentes. TypeScript `strict: true`, evitar `any`.
+7. **IDIOMAS** — Docs/comentarios: **Español > Portugués > English**. Código (vars, funciones, clases): **English**.
+8. **VERIFICACIÓN OBLIGATORIA** — Antes de reportar "HECHO": build ✓, typecheck ✓, lint ✓, unit tests ✓, smoke test navegador ✓. Nunca modificar tests para fabricar pases.
+
+## MONOREPO STRUCTURE
+
+```
+belentani-forge/
+├── packages/
+│   ├── hypergl/          # @belentani/hypergl — WebGL Engine (Three.js, InstancedMesh, GLSL)
+│   ├── backend/          # @belentani/backend — FastAPI + PostgreSQL + pgvector + MCP
+│   ├── ui/               # @belentani/ui — Componentes React compartidos, design tokens
+│   └── mcp-client/       # @belentani/mcp-client — Cliente MCP para agentes
+├── apps/
+│   └── web/              # @belentani/web — Next.js 14 App Router (portfolio, universidad, labs)
+├── tools/
+│   └── auditoria_noiacore.py  # Script de auditoría masiva
+├── .cursorrules          # Este archivo
+├── NOIACORE_STANDARDS.md # Estándares obligatorios
+├── package.json          # Workspace root (pnpm)
+├── tsconfig.json         # TypeScript base config
+└── pnpm-workspace.yaml   # Workspace config
+```
+
+## PACKEGES — REGLAS ESPECÍFICAS
+
+### @belentani/hypergl (packages/hypergl)
+- **Entry**: `src/index.ts` — exports: GalaxyScene, PostProcessing, TIERS, HyperglCanvas, shaders
+- **Core**: `src/hypergl/galaxy.ts` — InstancedMesh 8000 max, ShaderMaterial math-only, 1 draw call
+- **Quality**: `src/hypergl/tiers.ts` — Auto-detect UHD 620, FrameMonitor (22ms downgrade, 12ms upgrade)
+- **Post**: `src/hypergl/post.ts` — EffectComposer solo en tier media/alta, Bloom + ChromaticAberration + Noise + Vignette
+- **React**: `src/react/HyperglCanvas.tsx` — Wrapper con auto-quality, tier toggle, reduced-motion
+- **Shaders**: WGSL/GLSL unificados en `src/hypergl/shaders/` — sin texturas, todo matemática
+- **Build**: `vite.config.ts` + `tsconfig.json` — output ESM + CJS + types
+- **Tests**: `vitest` + `@testing-library/react` — benchmark FPS en UHD 620
+
+### @belentani/backend (packages/backend)
+- **Stack**: FastAPI 0.115 + SQLAlchemy 2.0 + asyncpg + pgvector + Alembic + MCP 1.2
+- **Structure**: `app/api` (routers) → `app/services` (business logic) → `app/db/models` (Base + Vector(384))
+- **MCP**: `app/mcp_server/server.py` — FastMCP stdio transport, tools: buscar_curso, buscar_modulo, buscar_recurso_por_termino, validar_estructura_curso, validar_higiene_repo, emitir_credencial
+- **Auth**: JWT (HS256) + bcrypt, refresh tokens HttpOnly cookie
+- **Docker**: Multi-stage `docker/Dockerfile` + `docker/docker-compose.yml` (postgres + backend)
+- **Config**: `app/core/config.py` — Pydantic Settings, OFFLINE_MODE=true, SECRET_KEY from env
+- **Tests**: `pytest` + `pytest-asyncio` >80% coverage, `ruff` + `pyright` strict
+
+### @belentani/web (apps/web)
+- **Framework**: Next.js 14 App Router + React 18 + TypeScript 5.4 + Tailwind 3.4
+- **Design Tokens**: `src/app/globals.css` — CSS custom properties (--color-primary: #00f0ff, etc.)
+- **Pages**: `/` (home + HyperglCanvas), `/universidad` (cursos), `/portfolio` (proyectos), `/labs` (demos WebGL)
+- **Components**: `src/components/` — solo UI pura, lógica en stores (Zustand) o hooks
+- **API Client**: `src/lib/api.ts` — Axios instance con interceptors, token refresh automático
+- **Auth Store**: `src/store/auth.ts` — Zustand persist, user, tokens, login/logout/register
+- **Build**: `next.config.js` — transpilePackages ['@belentani/hypergl', '@belentani/ui'], security headers
+
+## COMANDOS DE VERIFICACIÓN RÁPIDA
+
+```bash
+# Auditar ecosistema completo
+cd C:\Users\USER\Documents\PROYECTOS && python tools/auditoria_noiacore.py
+
+# Verificar secretos en cualquier repo
+gitleaks detect --source . --config gitleaks.toml --verbose
+
+# TypeScript check (web)
+cd apps/web && npx tsc --noEmit --strict
+
+# Python check (backend)
+cd packages/backend && ruff check . && pyright
+
+# Build todo
+pnpm run build
+
+# WebGL benchmark (en consola navegador en /)
+# FPS meter + mesh.count + renderer.info.render.calls (debe ser 1)
+```
+
+## FLUJO DE TRABAJO AGENTE
+
+1. **Antes de CUALQUIER respuesta/acción**: Invocar skills relevantes (`using-superpowers`, `brainstorming`, `writing-plans`, `subagent-driven-development`, etc.)
+2. **Leer contexto**: AGENTS.md, CLAUDE.md, NOIACORE_STANDARDS.md, este .cursorrules
+3. **Planificar**: Si >1 paso, usar `writing-plans` o `compose-next`
+4. **Implementar**: Escribir archivo completo, manejo errores explícito, tests primero
+5. **Verificar**: `verification-before-completion` — build, typecheck, lint, test, smoke
+6. **Cerrar**: HECHO / VERIFICADO / PENDIENTE / RIESGO con evidencia real (comando + salida + exit code)
+
+## ESCALADA Y BLOQUEOS
+
+| Situación | Acción |
+|-----------|--------|
+| Secreto expuesto | Rotar INMEDIATAMENTE en proveedor (GitHub/Vercel/Firebase), nunca en repo |
+| Build roto >3 intentos | Marcar `BLOCKED`, citar error exacto, continuar tareas independientes |
+| Conflicto arquitectura | Decidir (Ruling), documentar en ledger, continuar |
+| Dependencia externa caída | Implementar fallback local, documentar, continuar |
+| Hardware limit reached | Reducir scope visual (COUNT, quality), no cambiar target |
+
+---
+
+**Última actualización:** 2026-12-11  
+**Autoridad:** AGENTS.md > CLAUDE.md > NOIACORE_STANDARDS.md > .cursorrules  
+**Ubicación canónica:** `C:\Users\USER\Documents\PROYECTOS\belentani-forge\.cursorrules` (symlink en cada package/app)

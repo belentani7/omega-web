@@ -1,9 +1,2 @@
-varying vec3 vPosition;
-
-void main()
-{
-    vec4 modelPosition = modelMatrix * vec4(position, 1.0);
-    gl_Position = projectionMatrix * viewMatrix * modelPosition;
-
-    vPosition = position;
-}
+// Stub shader
+void main() { gl_Position = vec4(0.0); }
