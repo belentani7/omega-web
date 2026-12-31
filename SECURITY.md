@@ -1,41 +1,41 @@
-# Política de Seguridad
+# Security policy
 
-## Versiones Soportadas
+## Supported versions
 
-| Versión | Soportada |
-|---------|-----------|
-| main    | ✅ Sí     |
-| develop | ✅ Sí     |
+Only the code on the default branch of this repository receives security
+fixes. Historical commits, forks and copies hosted elsewhere are unsupported
+and unauthorised.
 
-## Reportar una Vulnerabilidad
+## Reporting a vulnerability
 
-Si descubres una vulnerabilidad de seguridad, por favor reportarla de manera responsable:
+Do not open a public issue. Use GitHub private vulnerability reporting:
 
-1. **No abras un issue público** con detalles de la vulnerabilidad
-2. Envía un correo electrónico a: `belentani7studio@proton.com`
-3. Incluye la siguiente información:
-   - Descripción de la vulnerabilidad
-   - Pasos para reproducirla
-   - Impacto potencial
-   - Versión afectada
-   - PoC (si aplica)
+    Security -> Advisories -> Report a vulnerability
 
-## Proceso de Respuesta
+Include the affected file or endpoint, a reproduction, the impact you believe
+it has, and any proof of concept. Encrypt or redact real customer data.
 
-- **Confirmación de recepción:** dentro de 48 horas
-- **Evaluación inicial:** dentro de 7 días
-- **Parche o mitigación:** dentro de 30 días (según gravedad)
+You can expect an acknowledgement within 72 hours and a remediation plan
+within 10 working days for confirmed issues.
 
-## Escaneo de Seguridad Automatizado
+## Scope
 
-Este repositorio utiliza:
-- **Dependabot** para monitoreo de dependencias vulnerables
-- **CodeQL** para análisis estático de código (SAST)
-- **gitleaks** para detección de secretos en el historial de git
-- **pnpm audit** en el pipeline de CI
+In scope: authentication and authorisation flaws, injection, server-side
+request forgery, secrets exposure, broken access control, unsafe deserialisation,
+dependency vulnerabilities reachable from production code, and privacy defects
+that expose end-user data.
 
-## Hallazgos de Seguridad Reconocidos
+Out of scope: automated scanner output without a working proof of concept,
+missing security headers on non-production deployments, social engineering, and
+denial of service through volumetric traffic.
 
-No hay hallazgos críticos conocidos en la versión actual.
+## Commitment
 
-Última actualización: 2026-12-25
+No legal action will be taken against researchers who act in good faith, stay
+within the scope above, avoid privacy violations and data destruction, and give
+reasonable time to fix the issue before any disclosure.
+
+## Disclosure
+
+Confirmed vulnerabilities are documented in the repository advisory and, where
+relevant, in CHANGELOG.md. Credit is given unless anonymity is requested.
