@@ -1,0 +1,11 @@
+# Internal engineering and personal working files are not publication artifacts.
+# Retained in source history; excluded only from GitHub Pages.
+exclude:
+  - "BIBLIA.md"
+  - "CODEOWNERS"
+  - "CONSOLIDACION.md"
+  - "hygiene.yml"
+  - "tests/*"
+  - "tools/*"
+  - "serve-dist.mjs"
+  - "eslint.config.js"
